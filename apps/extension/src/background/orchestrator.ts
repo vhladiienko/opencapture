@@ -215,7 +215,7 @@ export async function captureFullPage(tabId: number, windowId: number): Promise<
 
   const shotCore = await loadShotCore();
 
-  const { sticky } = await getCapturePrefs();
+  const { sticky, topDelayMs } = await getCapturePrefs();
   const prep = await sendToContent<PrepResponse>(tabId, { action: "prep", sticky });
   const metrics: PageMetrics = prep.metrics;
   const innerRect = prep.innerScrollRect;
@@ -243,6 +243,8 @@ export async function captureFullPage(tabId: number, windowId: number): Promise<
       action: "scrollTo",
       targetCss: target,
     });
+    // Back at the top after the priming pass: give late-loading header content time to arrive.
+    if (sliceIndex === 1 && topDelayMs > 0) await new Promise((r) => setTimeout(r, topDelayMs));
     // Re-assert the hiding after the quota wait, not before it: those are up
     // to half a second apart, and the page keeps running in between.
     let pngBytes = await shoot(windowId, tabId, async () => {

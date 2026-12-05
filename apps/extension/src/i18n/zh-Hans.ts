@@ -78,6 +78,8 @@ const messages: Record<string, string> = {
   "Chosen in the Save dialog": "在保存对话框中选择",
   "Output": "输出",
   "Floating menus": "浮动菜单",
+  "Wait at the top": "在顶部等待",
+  "How long to wait after scrolling back to the top before the capture starts. Use it when the top of a page is still loading when the capture begins.": "滚动回顶部后、开始捕获前等待的时间。如果捕获开始时页面顶部仍在加载，请使用此选项。",
   "Keep them": "保留",
   "Remove them": "移除",
   "Account": "账户",

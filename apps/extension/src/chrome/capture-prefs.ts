@@ -16,9 +16,12 @@ export type StickyMode =
 
 export interface CapturePrefs {
   sticky: StickyMode;
+  /** Pause after returning to the top, before the first slice, for pages
+   * whose header content loads late. */
+  topDelayMs: number;
 }
 
-const DEFAULT_PREFS: CapturePrefs = { sticky: "keep" };
+const DEFAULT_PREFS: CapturePrefs = { sticky: "keep", topDelayMs: 0 };
 const STORAGE_KEY = "capturePrefs";
 
 /** Values written by earlier builds, which had three modes. */
@@ -33,7 +36,11 @@ function migrate(saved: string | undefined): StickyMode {
 export async function getCapturePrefs(): Promise<CapturePrefs> {
   const stored = await ext.storage.local.get(STORAGE_KEY);
   const saved = stored[STORAGE_KEY] as Partial<CapturePrefs> | undefined;
-  return { sticky: migrate(saved?.sticky) };
+  const delay = saved?.topDelayMs;
+  return {
+    sticky: migrate(saved?.sticky),
+    topDelayMs: typeof delay === "number" && delay >= 0 ? Math.min(delay, 10_000) : DEFAULT_PREFS.topDelayMs,
+  };
 }
 
 export async function setCapturePrefs(prefs: CapturePrefs): Promise<void> {

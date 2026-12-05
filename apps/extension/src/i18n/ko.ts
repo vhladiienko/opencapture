@@ -78,6 +78,8 @@ const messages: Record<string, string> = {
   "Chosen in the Save dialog": "저장 대화상자에서 선택",
   "Output": "출력",
   "Floating menus": "떠 있는 메뉴",
+  "Wait at the top": "맨 위에서 대기",
+  "How long to wait after scrolling back to the top before the capture starts. Use it when the top of a page is still loading when the capture begins.": "맨 위로 다시 스크롤한 뒤 캡처를 시작하기 전까지 기다리는 시간입니다. 캡처를 시작할 때 페이지 상단이 아직 로딩 중이면 사용하세요.",
   "Keep them": "유지",
   "Remove them": "제거",
   "Account": "계정",
