@@ -80,15 +80,21 @@ async function loadSavePrefs(): Promise<void> {
 }
 
 const prefStickyEl = $("prefSticky") as HTMLSelectElement;
+const prefTopDelayEl = $("prefTopDelay") as HTMLSelectElement;
 
 async function loadCapturePrefs(): Promise<void> {
-  const { sticky } = await getCapturePrefs();
+  const { sticky, topDelayMs } = await getCapturePrefs();
   prefStickyEl.value = sticky;
+  prefTopDelayEl.value = String(topDelayMs);
+  // A stored value the list doesn't offer would show blank; fall back to no wait.
+  if (prefTopDelayEl.selectedIndex < 0) prefTopDelayEl.value = "0";
 }
 
-prefStickyEl.addEventListener("change", () => {
-  void setCapturePrefs({ sticky: prefStickyEl.value as StickyMode });
-});
+function saveCapturePrefs(): void {
+  void setCapturePrefs({ sticky: prefStickyEl.value as StickyMode, topDelayMs: Number(prefTopDelayEl.value) });
+}
+prefStickyEl.addEventListener("change", saveCapturePrefs);
+prefTopDelayEl.addEventListener("change", saveCapturePrefs);
 
 /**
  * The tickbox, and the access it depends on.

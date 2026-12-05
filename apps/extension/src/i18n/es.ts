@@ -78,6 +78,8 @@ const messages: Record<string, string> = {
   "Chosen in the Save dialog": "Elegido en el diálogo de guardado",
   "Output": "Salida",
   "Floating menus": "Menús flotantes",
+  "Wait at the top": "Esperar arriba",
+  "How long to wait after scrolling back to the top before the capture starts. Use it when the top of a page is still loading when the capture begins.": "Cuánto esperar tras volver al principio antes de empezar la captura. Úsalo cuando la parte superior de la página aún se está cargando al empezar.",
   "Keep them": "Conservarlos",
   "Remove them": "Quitarlos",
   "Account": "Cuenta",

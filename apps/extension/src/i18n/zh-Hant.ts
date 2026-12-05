@@ -78,6 +78,8 @@ const messages: Record<string, string> = {
   "Chosen in the Save dialog": "在儲存對話方塊中選擇",
   "Output": "輸出",
   "Floating menus": "浮動選單",
+  "Wait at the top": "在頂端等待",
+  "How long to wait after scrolling back to the top before the capture starts. Use it when the top of a page is still loading when the capture begins.": "捲動回頂端後、開始擷取前等待的時間。若擷取開始時頁面頂端仍在載入，請使用此選項。",
   "Keep them": "保留",
   "Remove them": "移除",
   "Account": "帳戶",
